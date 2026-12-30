@@ -55,6 +55,7 @@ jobs:
       - uses: $/.github/actions/setup
       - run: npm run check:toolchain
       - run: npm run check:lockfile
+      - run: npm run check:versions
       - run: npm run format:check
       - run: npm run lint
       - run: npm run build

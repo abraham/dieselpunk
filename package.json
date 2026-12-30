@@ -26,6 +26,7 @@
     "test:stories": "npm run test:stories --workspace @dieselpunk/workbench",
     "check:toolchain": "node scripts/check-toolchain.ts",
     "check:lockfile": "node scripts/check-lockfile.ts",
+    "check:versions": "syncpack lint",
     "check:frameworks": "npm run check:frameworks --workspace @dieselpunk/core",
     "check:strings": "npm run check:strings --workspace @dieselpunk/locales",
     "check:locales": "npm run check:locales --workspace @dieselpunk/locales",
@@ -36,6 +37,8 @@
     "@types/node": "^26.6.6",
     "eslint": "^10.16.0",
     "prettier": "3.10.2",
+    "storybook": "11.1.2",
+    "syncpack": "^15.6.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "^8.75.0"
   },
@@ -43,6 +46,9 @@
     "typescript": "$typescript",
     "@lit/localize-tools": {
       "typescript": "$typescript"
+    },
+    "@wc-toolkit/storybook-helpers": {
+      "storybook": "$storybook"
     }
   }
 }

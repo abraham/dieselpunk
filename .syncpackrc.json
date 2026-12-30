@@ -1,0 +1,29 @@
+{
+  "$schema": "./node_modules/syncpack/schema.json",
+  "dependencyGroups": [
+    {
+      "dependencies": ["storybook", "@storybook/*"],
+      "aliasName": "storybook-packages"
+    }
+  ],
+  "semverGroups": [
+    {
+      "label": "Storybook is pinned to an exact version that passes the workbench's checks",
+      "dependencies": ["storybook-packages"],
+      "range": ""
+    }
+  ],
+  "versionGroups": [
+    {
+      "label": "The workspaces' own packages are linked, and their ranges are set at release",
+      "dependencies": ["$LOCAL"],
+      "isIgnored": true
+    },
+    {
+      "label": "Published ranges stay as wide as they work, so they only have to overlap",
+      "packages": ["@dieselpunk/core", "@dieselpunk/locales"],
+      "dependencyTypes": ["prod", "peer"],
+      "policy": "sameRange"
+    }
+  ]
+}
