@@ -4,6 +4,10 @@
     {
       "dependencies": ["storybook", "@storybook/*"],
       "aliasName": "storybook-packages"
+    },
+    {
+      "dependencies": ["playwright", "@playwright/test"],
+      "aliasName": "playwright-packages"
     }
   ],
   "semverGroups": [
