@@ -9,7 +9,7 @@ import '@dieselpunk/core/themes.css';
 import '../src/styles/workbench.css';
 import addonA11y from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';
-import { definePreview, setCustomElementsManifest } from '@storybook/web-components-vite';
+import { definePreview } from '@storybook/web-components-vite';
 import { getStorybookHelpers, setStorybookHelpersConfig } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import manifest from '@dieselpunk/core/custom-elements.json' with { type: 'json' };
@@ -18,7 +18,9 @@ import { getLocale, locales, setLocale } from '../src/lib/localization.ts';
 import { densities, themes } from '../src/lib/options.ts';
 import { reflowWidths } from '../src/lib/viewports.ts';
 
-setCustomElementsManifest(manifest as Parameters<typeof setCustomElementsManifest>[0]);
+// `@wc-toolkit/storybook-helpers` reads this global. Storybook 11 deprecates its setter, and the
+// smoke test fails on the warning.
+Object.assign(globalThis, { __STORYBOOK_CUSTOM_ELEMENTS_MANIFEST__: manifest });
 setStorybookHelpersConfig({ hideArgRef: true });
 
 // CSF Next's web-components preview leaves this out, and `subcomponents` tables need it. The
