@@ -1,20 +1,15 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkDateField } from '@dieselpunk/core';
 import '@dieselpunk/core/date-field/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkDateField>('punk-date-field');
-
 const meta = preview.type<{ args: StoryArgs<PunkDateField> }>().meta({
   title: 'Components/Date field',
   tags: ['forms'],
   component: 'punk-date-field',
-  args: { ...args, label: 'Delivery' },
-  argTypes,
-  render: (storyArgs) => html`<div style="max-inline-size: 420px">${template(storyArgs)}</div>`,
+  args: { label: 'Delivery' },
   parameters: {
     githubLink: { auto: true },
     docs: {
@@ -39,7 +34,9 @@ validity, with the browser's messages.
   },
 });
 
-export const Playground = meta.story();
+export const Playground = meta.story({
+  decorators: [(story) => html`<div style="max-inline-size: 420px">${story()}</div>`],
+});
 
 const fields = () => html`
   <div class="wb-stack" style="max-inline-size: 420px">

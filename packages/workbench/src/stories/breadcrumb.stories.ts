@@ -1,13 +1,10 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkBreadcrumb } from '@dieselpunk/core';
 import '@dieselpunk/core/breadcrumb/register.js';
 import { axeConfig, repeatedLandmarks } from '../lib/a11y.ts';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
-
-const { args, argTypes, template } = getStorybookHelpers<PunkBreadcrumb>('punk-breadcrumb');
 
 const trail = `
   <punk-breadcrumb-item href="#base">Base</punk-breadcrumb-item>
@@ -22,9 +19,7 @@ const meta = preview.type<{ args: StoryArgs<PunkBreadcrumb> }>().meta({
   tags: ['navigation'],
   component: 'punk-breadcrumb',
   subcomponents: { 'punk-breadcrumb-item': 'punk-breadcrumb-item' },
-  args: { ...args, 'default-slot': trail },
-  argTypes,
-  render: (storyArgs) => template(storyArgs),
+  args: { 'default-slot': trail },
   parameters: {
     githubLink: { auto: true },
     docs: {

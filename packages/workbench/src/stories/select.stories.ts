@@ -1,28 +1,19 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkSelect } from '@dieselpunk/core';
 import '@dieselpunk/core/select/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkSelect>('punk-select');
-
 const meta = preview.type<{ args: StoryArgs<PunkSelect> }>().meta({
   title: 'Components/Select',
   tags: ['forms'],
   component: 'punk-select',
-  args: { ...args, label: 'Squadron' },
-  argTypes,
-  render: (storyArgs) =>
-    html`<div style="max-inline-size: 420px">
-      ${template(
-        storyArgs,
-        html`<option value="a">Alpha</option>
-          <option value="b">Beta</option>
-          <option value="c">Gamma</option>`,
-      )}
-    </div>`,
+  args: {
+    label: 'Squadron',
+    'default-slot':
+      '<option value="a">Alpha</option><option value="b">Beta</option><option value="c">Gamma</option>',
+  },
   parameters: {
     githubLink: { auto: true },
     docs: {
@@ -43,7 +34,9 @@ A single choice from a list, with a native \`<select>\` in its shadow tree. Writ
   },
 });
 
-export const Playground = meta.story();
+export const Playground = meta.story({
+  decorators: [(story) => html`<div style="max-inline-size: 420px">${story()}</div>`],
+});
 
 const fields = () => html`
   <div class="wb-stack" style="max-inline-size: 420px">

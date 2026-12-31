@@ -1,5 +1,4 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkSwitch } from '@dieselpunk/core';
 import '@dieselpunk/core/button/register.js';
@@ -7,15 +6,11 @@ import '@dieselpunk/core/switch/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkSwitch>('punk-switch');
-
 const meta = preview.type<{ args: StoryArgs<PunkSwitch> }>().meta({
   title: 'Components/Switch',
   tags: ['forms'],
   component: 'punk-switch',
-  args: { ...args, 'default-slot': 'Power' },
-  argTypes,
-  render: (storyArgs) => template(storyArgs),
+  args: { 'default-slot': 'Power' },
   parameters: {
     githubLink: { auto: true },
     docs: {

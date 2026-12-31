@@ -1,12 +1,9 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkProgressBar } from '@dieselpunk/core';
 import '@dieselpunk/core/progress-bar/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
-
-const { args, argTypes, template } = getStorybookHelpers<PunkProgressBar>('punk-progress-bar');
 
 const variants = ['default', 'success', 'warning', 'danger'] as const;
 
@@ -14,9 +11,7 @@ const meta = preview.type<{ args: StoryArgs<PunkProgressBar> }>().meta({
   title: 'Components/Progress Bar',
   tags: ['readouts'],
   component: 'punk-progress-bar',
-  args: { ...args, value: 64, label: 'Crafting', showValue: true },
-  argTypes,
-  render: (storyArgs) => template(storyArgs),
+  args: { value: 64, label: 'Crafting', showValue: true },
   parameters: {
     githubLink: { auto: true },
     docs: {

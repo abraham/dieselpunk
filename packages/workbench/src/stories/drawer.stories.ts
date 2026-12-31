@@ -1,13 +1,10 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkDrawer } from '@dieselpunk/core';
 import '@dieselpunk/core/button/register.js';
 import '@dieselpunk/core/checkbox/register.js';
 import '@dieselpunk/core/drawer/register.js';
 import type { StoryArgs } from '../lib/types.ts';
-
-const { args, argTypes, template } = getStorybookHelpers<PunkDrawer>('punk-drawer');
 
 const open = (event: Event) =>
   ((event.currentTarget as HTMLElement).nextElementSibling as PunkDrawer | null)?.show();
@@ -17,17 +14,16 @@ const meta = preview.type<{ args: StoryArgs<PunkDrawer> }>().meta({
   tags: ['overlays'],
   component: 'punk-drawer',
   args: {
-    ...args,
     heading: 'Filters',
     modal: true,
     'default-slot':
       '<punk-checkbox checked>Show belts</punk-checkbox><br><punk-checkbox>Show pipes</punk-checkbox>',
     'footer-slot': '<punk-button slot="footer" variant="primary">Apply</punk-button>',
   },
-  argTypes,
-  render: (storyArgs) =>
-    html`<punk-button @click=${open}>Open the drawer</punk-button
-      >${template({ ...storyArgs, open: false })}`,
+  argTypes: { open: { control: false } },
+  decorators: [
+    (story) => html`<punk-button @click=${open}>Open the drawer</punk-button>${story()}`,
+  ],
   parameters: {
     githubLink: { auto: true },
     docs: {

@@ -74,7 +74,7 @@ An entry counts as loaded when Storybook's preview reports it rendered (or faile
 ## 6. Authoring rules
 
 - MDX is compiled with GitHub-flavored Markdown (`remark-gfm`), so docs pages use pipe tables; JSX tables are for tables built from data.
-- Slot content in a story's controls is a string argument named `<slot>-slot` (`default-slot`, `header-slot`), which the manifest helpers render. Demo icons are therefore available as SVG strings.
+- Slot content in a story's controls is a string argument named `<slot>-slot` (`default-slot`, `header-slot`), which Storybook's default render puts in the slot. Demo icons are therefore available as SVG strings.
 - A story never produces a development warning: an icon button has a label, a grid has a name.
 - A story with a timer stops it when the story is not shown.
 - A slotted control in a shadow-rendered footer (a dialog's buttons) is found from the page with an exact accessible name, not from the overlay's locator.

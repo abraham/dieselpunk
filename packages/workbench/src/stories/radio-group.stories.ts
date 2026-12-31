@@ -1,12 +1,9 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkRadioGroup } from '@dieselpunk/core';
 import '@dieselpunk/core/radio-group/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
-
-const { args, argTypes, template } = getStorybookHelpers<PunkRadioGroup>('punk-radio-group');
 
 const radios =
   '<punk-radio value="coal">Coal</punk-radio><punk-radio value="solar" checked>Solar</punk-radio><punk-radio value="wind" disabled>Wind</punk-radio><punk-radio value="nuclear">Nuclear</punk-radio>';
@@ -16,9 +13,7 @@ const meta = preview.type<{ args: StoryArgs<PunkRadioGroup> }>().meta({
   tags: ['forms'],
   component: 'punk-radio-group',
   subcomponents: { 'punk-radio': 'punk-radio' },
-  args: { ...args, label: 'Power source', 'default-slot': radios },
-  argTypes,
-  render: (storyArgs) => template(storyArgs),
+  args: { label: 'Power source', 'default-slot': radios },
   parameters: {
     githubLink: { auto: true },
     docs: {

@@ -1,5 +1,4 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkFieldset } from '@dieselpunk/core';
 import '@dieselpunk/core/checkbox/register.js';
@@ -9,21 +8,16 @@ import '@dieselpunk/core/text-field/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkFieldset>('punk-fieldset');
-
 const meta = preview.type<{ args: StoryArgs<PunkFieldset> }>().meta({
   title: 'Components/Fieldset',
   tags: ['forms'],
   component: 'punk-fieldset',
   args: {
-    ...args,
     label: 'Cooling',
     'default-slot':
       '<punk-switch name="pumps" checked>Pumps</punk-switch><punk-checkbox name="vent">Vent excess heat</punk-checkbox>',
     'hint-slot': '<span slot="hint">Applies to every reactor.</span>',
   },
-  argTypes,
-  render: (storyArgs) => template(storyArgs),
   parameters: {
     githubLink: { auto: true },
     docs: {

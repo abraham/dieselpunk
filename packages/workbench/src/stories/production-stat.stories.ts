@@ -1,5 +1,4 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkProductionStat } from '@dieselpunk/core';
 import '@dieselpunk/core/production-stat/register.js';
@@ -8,16 +7,11 @@ import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import { sparkline } from '../lib/sparkline.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } =
-  getStorybookHelpers<PunkProductionStat>('punk-production-stat');
-
 const meta = preview.type<{ args: StoryArgs<PunkProductionStat> }>().meta({
   title: 'Components/Production Stat',
   tags: ['readouts'],
   component: 'punk-production-stat',
-  args: { ...args, label: 'Iron plates', value: 1240, unit: '/min' },
-  argTypes,
-  render: (storyArgs) => template(storyArgs),
+  args: { label: 'Iron plates', value: 1240, unit: '/min' },
   parameters: {
     githubLink: { auto: true },
     docs: {

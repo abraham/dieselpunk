@@ -1,20 +1,15 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkRangeSlider } from '@dieselpunk/core';
 import '@dieselpunk/core/range-slider/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkRangeSlider>('punk-range-slider');
-
 const meta = preview.type<{ args: StoryArgs<PunkRangeSlider> }>().meta({
   title: 'Components/Range slider',
   tags: ['forms'],
   component: 'punk-range-slider',
-  args: { ...args, label: 'Output', low: 20, high: 70, 'show-value': true },
-  argTypes,
-  render: (storyArgs) => html`<div style="max-inline-size: 420px">${template(storyArgs)}</div>`,
+  args: { label: 'Output', low: 20, high: 70, 'show-value': true },
   parameters: {
     githubLink: { auto: true },
     docs: {
@@ -35,7 +30,9 @@ thumb there, and a drag follows the pointer.
   },
 });
 
-export const Playground = meta.story();
+export const Playground = meta.story({
+  decorators: [(story) => html`<div style="max-inline-size: 420px">${story()}</div>`],
+});
 
 const sliders = () => html`
   <div class="wb-stack" style="max-inline-size: 420px">

@@ -1,13 +1,10 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import { expect, waitFor } from 'storybook/test';
 import type { PunkTable } from '@dieselpunk/core';
 import '@dieselpunk/core/table/register.js';
 import { group } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
-
-const { args, argTypes, template } = getStorybookHelpers<PunkTable>('punk-table');
 
 const stock = [
   ['fe', 'Iron plate', 1204, 'Smelted on site'],
@@ -53,9 +50,7 @@ const meta = preview.type<{ args: StoryArgs<PunkTable> }>().meta({
   title: 'Components/Table',
   tags: ['data'],
   component: 'punk-table',
-  args: { ...args, 'default-slot': tableHtml },
-  argTypes,
-  render: (storyArgs) => html`<div @punk-sort-change=${sort}>${template(storyArgs)}</div>`,
+  args: { 'default-slot': tableHtml },
   parameters: {
     githubLink: { auto: true },
     docs: {
@@ -74,7 +69,9 @@ Tabular data in a native \`<table>\` you write inside it, which keeps its own se
   },
 });
 
-export const Playground = meta.story();
+export const Playground = meta.story({
+  decorators: [(story) => html`<div @punk-sort-change=${sort}>${story()}</div>`],
+});
 
 export const States = meta.story({
   // The narrow table's scroll area becomes a tab stop once its ResizeObserver reports the overflow.

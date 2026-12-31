@@ -1,13 +1,10 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkMenu } from '@dieselpunk/core';
 import '@dieselpunk/core/button/register.js';
 import '@dieselpunk/core/menu/register.js';
 import { group } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
-
-const { args, argTypes, template } = getStorybookHelpers<PunkMenu>('punk-menu');
 
 const items = `
   <punk-menu-item value="new">New blueprint<span slot="shortcut">Ctrl+N</span></punk-menu-item>
@@ -29,12 +26,7 @@ const meta = preview.type<{ args: StoryArgs<PunkMenu> }>().meta({
   tags: ['navigation'],
   component: 'punk-menu',
   subcomponents: { 'punk-menu-item': 'punk-menu-item' },
-  args: { ...args, 'default-slot': items },
-  argTypes,
-  render: (storyArgs) =>
-    html`<div style="min-block-size: 360px">
-      <punk-button>Blueprint</punk-button>${template(storyArgs)}
-    </div>`,
+  args: { 'default-slot': items },
   parameters: {
     githubLink: { auto: true },
     docs: {
@@ -55,7 +47,12 @@ A menu of \`punk-menu-item\` commands in the top layer, anchored to its trigger:
   },
 });
 
-export const Playground = meta.story();
+export const Playground = meta.story({
+  decorators: [
+    (story) =>
+      html`<div style="min-block-size: 360px"><punk-button>Blueprint</punk-button>${story()}</div>`,
+  ],
+});
 
 export const ContextMenu = meta.story({
   render: () => html`

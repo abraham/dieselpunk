@@ -1,19 +1,15 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkMeter } from '@dieselpunk/core';
 import '@dieselpunk/core/meter/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkMeter>('punk-meter');
-
 const meta = preview.type<{ args: StoryArgs<PunkMeter> }>().meta({
   title: 'Components/Meter',
   tags: ['readouts'],
   component: 'punk-meter',
   args: {
-    ...args,
     label: 'Boiler heat',
     value: 64,
     low: 30,
@@ -21,8 +17,6 @@ const meta = preview.type<{ args: StoryArgs<PunkMeter> }>().meta({
     optimum: 50,
     showValue: true,
   },
-  argTypes,
-  render: (storyArgs) => template(storyArgs),
   parameters: {
     githubLink: { auto: true },
     docs: {

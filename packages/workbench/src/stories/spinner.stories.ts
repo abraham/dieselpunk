@@ -1,20 +1,14 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkSpinner } from '@dieselpunk/core';
 import '@dieselpunk/core/spinner/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkSpinner>('punk-spinner');
-
 const meta = preview.type<{ args: StoryArgs<PunkSpinner> }>().meta({
   title: 'Components/Spinner',
   tags: ['data'],
   component: 'punk-spinner',
-  args: { ...args },
-  argTypes,
-  render: (storyArgs) => template(storyArgs),
   parameters: {
     githubLink: { auto: true },
     docs: {

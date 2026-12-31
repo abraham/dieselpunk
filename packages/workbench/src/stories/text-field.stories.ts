@@ -1,25 +1,20 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkTextField } from '@dieselpunk/core';
 import '@dieselpunk/core/text-field/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkTextField>('punk-text-field');
-
 const meta = preview.type<{ args: StoryArgs<PunkTextField> }>().meta({
   title: 'Components/Text field',
   tags: ['forms'],
   component: 'punk-text-field',
-  args: { ...args, label: 'Callsign', placeholder: 'Three letters' },
+  args: { label: 'Callsign', placeholder: 'Three letters' },
   // An empty number control passes NaN to the field; a text one leaves the length unset.
   argTypes: {
-    ...argTypes,
-    minlength: { ...argTypes['minlength'], control: 'text' },
-    maxlength: { ...argTypes['maxlength'], control: 'text' },
+    minlength: { control: 'text' },
+    maxlength: { control: 'text' },
   },
-  render: (storyArgs) => html`<div style="max-inline-size: 420px">${template(storyArgs)}</div>`,
   parameters: {
     githubLink: { auto: true },
     docs: {
@@ -44,7 +39,9 @@ A field for a line of text, with a native \`<input>\` in its shadow tree that ta
   },
 });
 
-export const Playground = meta.story();
+export const Playground = meta.story({
+  decorators: [(story) => html`<div style="max-inline-size: 420px">${story()}</div>`],
+});
 
 const fields = () => html`
   <div class="wb-stack" style="max-inline-size: 420px">

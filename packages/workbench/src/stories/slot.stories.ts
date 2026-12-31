@@ -1,5 +1,4 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkSlot } from '@dieselpunk/core';
 import '@dieselpunk/core/slot/register.js';
@@ -7,17 +6,13 @@ import { item, itemMarkup } from '../icons/items.ts';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkSlot>('punk-slot');
-
 const sizes = ['sm', 'md', 'lg'] as const;
 
 const meta = preview.type<{ args: StoryArgs<PunkSlot> }>().meta({
   title: 'Components/Slot',
   tags: ['inventory'],
   component: 'punk-slot',
-  args: { ...args, label: 'Engine slot', value: 'engine', 'default-slot': itemMarkup('gear') },
-  argTypes,
-  render: (storyArgs) => template(storyArgs),
+  args: { label: 'Engine slot', value: 'engine', 'default-slot': itemMarkup('gear') },
   parameters: {
     githubLink: { auto: true },
     docs: {

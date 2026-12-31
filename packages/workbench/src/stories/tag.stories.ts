@@ -1,20 +1,15 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkTag } from '@dieselpunk/core';
 import '@dieselpunk/core/tag/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkTag>('punk-tag');
-
 const meta = preview.type<{ args: StoryArgs<PunkTag> }>().meta({
   title: 'Components/Tag',
   tags: ['data'],
   component: 'punk-tag',
-  args: { ...args, 'default-slot': 'Copper', removable: true },
-  argTypes,
-  render: (storyArgs) => template(storyArgs),
+  args: { 'default-slot': 'Copper', removable: true },
   parameters: {
     githubLink: { auto: true },
     docs: {

@@ -1,5 +1,4 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkAccordion } from '@dieselpunk/core';
 import '@dieselpunk/core/accordion/register.js';
@@ -8,20 +7,15 @@ import { axeConfig, repeatedLandmarks } from '../lib/a11y.ts';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkAccordion>('punk-accordion');
-
 const meta = preview.type<{ args: StoryArgs<PunkAccordion> }>().meta({
   title: 'Components/Accordion',
   tags: ['navigation'],
   component: 'punk-accordion',
   subcomponents: { 'punk-accordion-item': 'punk-accordion-item' },
   args: {
-    ...args,
     'default-slot':
       '<punk-accordion-item heading="Inputs" expanded><p>Iron plates and lubricant.</p></punk-accordion-item><punk-accordion-item heading="Outputs"><p>Precision gears.</p></punk-accordion-item><punk-accordion-item heading="Maintenance" disabled><p>Locked.</p></punk-accordion-item>',
   },
-  argTypes,
-  render: (storyArgs) => html`<div style="max-inline-size: 480px">${template(storyArgs)}</div>`,
   parameters: {
     githubLink: { auto: true },
     docs: {
@@ -44,7 +38,9 @@ A stack of collapsible sections. Each \`punk-accordion-item\` is a heading holdi
   },
 });
 
-export const Playground = meta.story();
+export const Playground = meta.story({
+  decorators: [(story) => html`<div style="max-inline-size: 480px">${story()}</div>`],
+});
 
 const items = () => html`
   <div class="wb-stack">

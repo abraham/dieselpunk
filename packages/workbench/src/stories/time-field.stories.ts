@@ -1,20 +1,15 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkTimeField } from '@dieselpunk/core';
 import '@dieselpunk/core/time-field/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkTimeField>('punk-time-field');
-
 const meta = preview.type<{ args: StoryArgs<PunkTimeField> }>().meta({
   title: 'Components/Time field',
   tags: ['forms'],
   component: 'punk-time-field',
-  args: { ...args, label: 'Shift start' },
-  argTypes,
-  render: (storyArgs) => html`<div style="max-inline-size: 420px">${template(storyArgs)}</div>`,
+  args: { label: 'Shift start' },
   parameters: {
     githubLink: { auto: true },
     docs: {
@@ -37,7 +32,9 @@ its validity.
   },
 });
 
-export const Playground = meta.story();
+export const Playground = meta.story({
+  decorators: [(story) => html`<div style="max-inline-size: 420px">${story()}</div>`],
+});
 
 const fields = () => html`
   <div class="wb-stack" style="max-inline-size: 420px">

@@ -1,5 +1,4 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkRecipe } from '@dieselpunk/core';
 import '@dieselpunk/core/recipe/register.js';
@@ -7,14 +6,11 @@ import { item, itemMarkup } from '../icons/items.ts';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkRecipe>('punk-recipe');
-
 const meta = preview.type<{ args: StoryArgs<PunkRecipe> }>().meta({
   title: 'Components/Recipe',
   tags: ['inventory'],
   component: 'punk-recipe',
   args: {
-    ...args,
     name: 'Gearbox',
     value: 'gearbox',
     duration: 2,
@@ -24,8 +20,6 @@ const meta = preview.type<{ args: StoryArgs<PunkRecipe> }>().meta({
     'ingredients-slot': '<span slot="ingredients">2 gears, 1 circuit</span>',
     'products-slot': '<span slot="products">Gearbox</span>',
   },
-  argTypes,
-  render: (storyArgs) => template(storyArgs),
   parameters: {
     githubLink: { auto: true },
     docs: {

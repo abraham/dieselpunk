@@ -1,5 +1,4 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkStatusLight } from '@dieselpunk/core';
 import '@dieselpunk/core/status-light/register.js';
@@ -7,17 +6,13 @@ import { icon } from '../icons/icons.ts';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkStatusLight>('punk-status-light');
-
 const variants = ['neutral', 'info', 'success', 'warning', 'danger'] as const;
 
 const meta = preview.type<{ args: StoryArgs<PunkStatusLight> }>().meta({
   title: 'Components/Status Light',
   tags: ['readouts'],
   component: 'punk-status-light',
-  args: { ...args, variant: 'success', 'default-slot': 'Running' },
-  argTypes,
-  render: (storyArgs) => template(storyArgs),
+  args: { variant: 'success', 'default-slot': 'Running' },
   parameters: {
     githubLink: { auto: true },
     docs: {

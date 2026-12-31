@@ -1,23 +1,20 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
+import { ifDefined } from 'lit/directives/if-defined.js';
 import type { PunkSteps } from '@dieselpunk/core';
 import '@dieselpunk/core/steps/register.js';
 import '@dieselpunk/core/button/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes } = getStorybookHelpers<PunkSteps>('punk-steps');
-
 const meta = preview.type<{ args: StoryArgs<PunkSteps> }>().meta({
   title: 'Components/Steps',
   tags: ['navigation'],
   component: 'punk-steps',
   subcomponents: { 'punk-step': 'punk-step' },
-  args: { ...args, current: 2 },
-  argTypes,
+  args: { current: 2 },
   render: (storyArgs) =>
-    html`<punk-steps current=${storyArgs.current} label=${storyArgs.label}>
+    html`<punk-steps current=${storyArgs.current} label=${ifDefined(storyArgs.label)}>
       <punk-step>Drivers</punk-step>
       <punk-step>Network</punk-step>
       <punk-step>Account</punk-step>

@@ -1,18 +1,14 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkDescriptionList } from '@dieselpunk/core';
 import '@dieselpunk/core/description-list/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { argTypes } = getStorybookHelpers<PunkDescriptionList>('punk-description-list');
-
 const meta = preview.type<{ args: StoryArgs<PunkDescriptionList> }>().meta({
   title: 'Components/Description list',
   tags: ['data'],
   component: 'punk-description-list',
-  argTypes,
   render: () => html`
     <punk-description-list style="max-inline-size: 480px">
       <dt>Recipe</dt>

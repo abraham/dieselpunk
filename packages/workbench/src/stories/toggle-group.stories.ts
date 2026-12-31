@@ -1,25 +1,19 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkToggleGroup } from '@dieselpunk/core';
 import '@dieselpunk/core/toggle-group/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkToggleGroup>('punk-toggle-group');
-
 const meta = preview.type<{ args: StoryArgs<PunkToggleGroup> }>().meta({
   title: 'Components/Toggle Group',
   tags: ['navigation'],
   component: 'punk-toggle-group',
   args: {
-    ...args,
     'aria-label': 'View',
     'default-slot':
       '<button value="grid" aria-checked="true">Grid</button><button value="list">List</button><button value="map">Map</button>',
   },
-  argTypes,
-  render: (storyArgs) => template(storyArgs),
   parameters: {
     githubLink: { auto: true },
     docs: {

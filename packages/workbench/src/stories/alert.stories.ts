@@ -1,5 +1,4 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkAlert } from '@dieselpunk/core';
 import '@dieselpunk/core/alert/register.js';
@@ -7,20 +6,15 @@ import '@dieselpunk/core/button/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkAlert>('punk-alert');
-
 const meta = preview.type<{ args: StoryArgs<PunkAlert> }>().meta({
   title: 'Components/Alert',
   tags: ['data'],
   component: 'punk-alert',
   args: {
-    ...args,
     variant: 'warning',
     heading: 'Belt 3 is blocked',
     'default-slot': 'Clear the jam to resume deliveries to the assembler.',
   },
-  argTypes,
-  render: (storyArgs) => html`<div style="max-inline-size: 480px">${template(storyArgs)}</div>`,
   parameters: {
     githubLink: { auto: true },
     docs: {
@@ -37,7 +31,9 @@ A message that stays in the page until the problem goes away or the user dismiss
   },
 });
 
-export const Playground = meta.story();
+export const Playground = meta.story({
+  decorators: [(story) => html`<div style="max-inline-size: 480px">${story()}</div>`],
+});
 
 const alerts = () => html`
   <div class="wb-stack">
