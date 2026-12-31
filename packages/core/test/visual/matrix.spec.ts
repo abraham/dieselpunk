@@ -37,7 +37,40 @@ const crossEngineCombos = new Set([`${defaultThemeName}/compact`, `${autoLightTh
 async function open(page: Page, query: Record<string, string>): Promise<void> {
   await page.goto(`/matrix.html?${new URLSearchParams(query)}`);
   await page.waitForSelector('html[data-ready]');
+  await fitForcedColors(page);
 }
+
+// Since Playwright 1.65, a capture larger than the viewport drops Chromium's forced palette while
+// `(forced-colors: active)` still matches (microsoft/playwright#44057). A viewport that already
+// fits the page is not resized for the capture, so the palette stays. The height is rounded up,
+// since a fraction of a pixel is enough to resize it.
+async function fitForcedColors(page: Page): Promise<void> {
+  const viewport = page.viewportSize();
+  const height = Number(
+    await page.evaluate(
+      `matchMedia('(forced-colors: active)').matches
+        ? Math.ceil(document.documentElement.getBoundingClientRect().height)
+        : 0`,
+    ),
+  );
+  if (viewport && height > viewport.height) {
+    await page.setViewportSize({ width: viewport.width, height });
+  }
+}
+
+// Without this, updating the baselines would accept a capture that lost the palette.
+test.afterEach('the forced palette outlasts the capture', async ({ page }) => {
+  const lost = await page.evaluate(`(() => {
+    if (!matchMedia('(forced-colors: active)').matches) return false;
+    const probe = document.createElement('div');
+    probe.style.color = 'rgb(1, 2, 3)';
+    document.body.append(probe);
+    const { color } = getComputedStyle(probe);
+    probe.remove();
+    return color === 'rgb(1, 2, 3)';
+  })()`);
+  expect(lost, 'the capture lost the forced palette').toBe(false);
+});
 
 for (const group of groupNames) {
   test.describe(`${group} group`, () => {
