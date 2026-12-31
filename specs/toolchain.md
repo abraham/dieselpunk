@@ -97,7 +97,7 @@ Root scripts aggregate the workspaces (`--workspaces --if-present`) or delegate 
 - **Updates:** Dependabot opens weekly grouped pull requests for npm and GitHub Actions. Packages that release together are one group (Storybook, `size-limit`, Vitest, linting, fonts, framework fixtures). Held back on purpose:
   - **TypeScript** takes patch updates only (§2).
   - **`@types/node`** takes no major update; it follows the root `engines.node`.
-  - **Playwright** takes no automatic update. Its version is also the tag of the CI container image, and every new version invalidates every visual baseline. It is upgraded by hand: package versions and both workflow image tags together, then the baseline workflow ([testing.md §6](testing.md)).
+  - **Playwright** takes no automatic update. Its version is also the tag of the CI container image, and every new version invalidates every visual baseline. It is upgraded by hand: package versions and the image tag in `visual.yml` together, then the baseline workflow ([testing.md §6](testing.md)).
   - **React, Vue, and Svelte** take no automatic major update; each is upgraded with its integration guide.
 
 ## 8. Continuous integration
