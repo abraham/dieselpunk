@@ -329,8 +329,15 @@ describe('the countdown', () => {
 describe('pausing', () => {
   it('waits while the pointer is over it, and resumes with the time that was left', async () => {
     useClock();
+    const start = performance.now();
     const toast = await mount();
     const reasons = listen(toast);
+    // Vitest moves the fake clock while a pointer action is pending, so the time left is measured
+    // from when the pointer really entered and left.
+    let entered = NaN;
+    let left = NaN;
+    toast.addEventListener('pointerenter', () => (entered = performance.now()));
+    toast.addEventListener('pointerleave', () => (left = performance.now()));
     vi.advanceTimersByTime(3000);
     await userEvent.hover(toast);
     expect(vi.getTimerCount()).toBe(0);
@@ -338,7 +345,8 @@ describe('pausing', () => {
     expect(reasons).toEqual([]);
     await userEvent.unhover(document.body);
     expect(vi.getTimerCount()).toBe(1);
-    vi.advanceTimersByTime(1999);
+    const remaining = 5000 - (entered - start) - (performance.now() - left);
+    vi.advanceTimersByTime(remaining - 1);
     expect(reasons).toEqual([]);
     vi.advanceTimersByTime(1);
     expect(reasons).toEqual(['timeout']);
