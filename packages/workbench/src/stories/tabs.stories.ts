@@ -1,5 +1,4 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkTabs } from '@dieselpunk/core';
 import '@dieselpunk/core/tabs/register.js';
@@ -7,23 +6,18 @@ import { icon } from '../icons/icons.ts';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkTabs>('punk-tabs');
-
 const meta = preview.type<{ args: StoryArgs<PunkTabs> }>().meta({
   title: 'Components/Tabs',
   tags: ['navigation'],
   component: 'punk-tabs',
   subcomponents: { 'punk-tab': 'punk-tab' },
   args: {
-    ...args,
     'aria-label': 'Machine',
     'tab-slot':
       '<punk-tab slot="tab" panel="pg-inputs">Inputs</punk-tab><punk-tab slot="tab" panel="pg-outputs">Outputs</punk-tab><punk-tab slot="tab" panel="pg-locked" disabled>Locked</punk-tab>',
     'default-slot':
       '<div id="pg-inputs"><p>Iron plates and lubricant.</p></div><div id="pg-outputs"><p>Precision gears.</p></div><div id="pg-locked"><p>Locked.</p></div>',
   },
-  argTypes,
-  render: (storyArgs) => html`<div style="max-inline-size: 480px">${template(storyArgs)}</div>`,
   parameters: {
     githubLink: { auto: true },
     docs: {
@@ -46,7 +40,9 @@ A list of tabs that show one panel at a time. The tab pair is registered togethe
   },
 });
 
-export const Playground = meta.story();
+export const Playground = meta.story({
+  decorators: [(story) => html`<div style="max-inline-size: 480px">${story()}</div>`],
+});
 
 const tabs = () => html`
   <div class="wb-stack">

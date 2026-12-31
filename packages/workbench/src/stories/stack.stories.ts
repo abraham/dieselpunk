@@ -1,5 +1,4 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkStack } from '@dieselpunk/core';
 import '@dieselpunk/core/button/register.js';
@@ -8,19 +7,14 @@ import '@dieselpunk/core/stack/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkStack>('punk-stack');
-
 const meta = preview.type<{ args: StoryArgs<PunkStack> }>().meta({
   title: 'Components/Stack',
   tags: ['layout'],
   component: 'punk-stack',
   args: {
-    ...args,
     'default-slot':
       '<punk-panel variant="flat">First</punk-panel><punk-panel variant="flat">Second</punk-panel><punk-panel variant="flat">Third</punk-panel>',
   },
-  argTypes,
-  render: (storyArgs) => template(storyArgs),
   parameters: {
     githubLink: { auto: true },
     docs: {

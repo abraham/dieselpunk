@@ -1,20 +1,15 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkNumberField } from '@dieselpunk/core';
 import '@dieselpunk/core/number-field/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkNumberField>('punk-number-field');
-
 const meta = preview.type<{ args: StoryArgs<PunkNumberField> }>().meta({
   title: 'Components/Number field',
   tags: ['forms'],
   component: 'punk-number-field',
-  args: { ...args, label: 'Thrust', value: '3', min: 0, max: 10 },
-  argTypes,
-  render: (storyArgs) => html`<div style="max-inline-size: 420px">${template(storyArgs)}</div>`,
+  args: { label: 'Thrust', value: '3', min: 0, max: 10 },
   parameters: {
     githubLink: { auto: true },
     docs: {
@@ -35,7 +30,9 @@ A field for a number, with a native \`<input type="number">\` in its shadow tree
   },
 });
 
-export const Playground = meta.story();
+export const Playground = meta.story({
+  decorators: [(story) => html`<div style="max-inline-size: 420px">${story()}</div>`],
+});
 
 const fields = () => html`
   <div class="wb-stack" style="max-inline-size: 420px">

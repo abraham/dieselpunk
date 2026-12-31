@@ -1,25 +1,19 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkPanel } from '@dieselpunk/core';
 import '@dieselpunk/core/panel/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkPanel>('punk-panel');
-
 const meta = preview.type<{ args: StoryArgs<PunkPanel> }>().meta({
   title: 'Components/Panel',
   tags: ['layout'],
   component: 'punk-panel',
   args: {
-    ...args,
     'default-slot': 'Crafting speed 0.75',
     'header-slot': 'Assembler',
     'footer-slot': 'Idle',
   },
-  argTypes,
-  render: (storyArgs) => template(storyArgs),
   parameters: {
     githubLink: { auto: true },
     docs: {

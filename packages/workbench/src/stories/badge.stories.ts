@@ -1,5 +1,4 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkBadge } from '@dieselpunk/core';
 import '@dieselpunk/core/badge/register.js';
@@ -8,15 +7,11 @@ import '@dieselpunk/core/tabs/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkBadge>('punk-badge');
-
 const meta = preview.type<{ args: StoryArgs<PunkBadge> }>().meta({
   title: 'Components/Badge',
   tags: ['data'],
   component: 'punk-badge',
-  args: { ...args, 'default-slot': '12' },
-  argTypes,
-  render: (storyArgs) => template(storyArgs),
+  args: { 'default-slot': '12' },
   parameters: {
     githubLink: { auto: true },
     docs: {

@@ -1,5 +1,4 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkCheckbox } from '@dieselpunk/core';
 import '@dieselpunk/core/button/register.js';
@@ -7,15 +6,11 @@ import '@dieselpunk/core/checkbox/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkCheckbox>('punk-checkbox');
-
 const meta = preview.type<{ args: StoryArgs<PunkCheckbox> }>().meta({
   title: 'Components/Checkbox',
   tags: ['forms'],
   component: 'punk-checkbox',
-  args: { ...args, 'default-slot': 'Feed the furnace automatically' },
-  argTypes,
-  render: (storyArgs) => template(storyArgs),
+  args: { 'default-slot': 'Feed the furnace automatically' },
   parameters: {
     githubLink: { auto: true },
     docs: {

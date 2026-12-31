@@ -1,5 +1,4 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html, render } from 'lit';
 import { repeat } from 'lit/directives/repeat.js';
 import type { PunkConnectionRow } from '@dieselpunk/core';
@@ -7,8 +6,6 @@ import '@dieselpunk/core/connection-row/register.js';
 import { icon } from '../icons/icons.ts';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
-
-const { args, argTypes } = getStorybookHelpers<PunkConnectionRow>('punk-connection-row');
 
 const node = (slot: 'source' | 'destination', text: string) =>
   html`<span slot=${slot}><span aria-hidden="true">${icon('gear')}</span> ${text}</span>`;
@@ -18,7 +15,6 @@ const meta = preview.type<{ args: StoryArgs<PunkConnectionRow> }>().meta({
   tags: ['readouts'],
   component: 'punk-connection-row',
   args: {
-    ...args,
     removable: true,
     value: 'belt-1',
     'source-slot': 'Iron smelter',
@@ -27,7 +23,6 @@ const meta = preview.type<{ args: StoryArgs<PunkConnectionRow> }>().meta({
     'status-slot': 'Running',
     status: 'success',
   },
-  argTypes,
   render: () => html`
     <punk-connection-row removable status="success" value="belt-1">
       ${node('source', 'Iron smelter')}${node('destination', 'Assembler 03')}

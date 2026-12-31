@@ -1,5 +1,4 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkItemStack } from '@dieselpunk/core';
 import '@dieselpunk/core/item-stack/register.js';
@@ -7,21 +6,16 @@ import { item, itemLabels, itemMarkup } from '../icons/items.ts';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkItemStack>('punk-item-stack');
-
 const meta = preview.type<{ args: StoryArgs<PunkItemStack> }>().meta({
   title: 'Components/Item Stack',
   tags: ['inventory'],
   component: 'punk-item-stack',
   args: {
-    ...args,
     name: itemLabels.module,
     value: 'module',
     count: 1234,
     'icon-slot': itemMarkup('module', 'icon'),
   },
-  argTypes,
-  render: (storyArgs) => template(storyArgs),
   parameters: {
     githubLink: { auto: true },
     docs: {

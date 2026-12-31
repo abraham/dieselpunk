@@ -1,20 +1,15 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkDivider } from '@dieselpunk/core';
 import '@dieselpunk/core/divider/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkDivider>('punk-divider');
-
 const meta = preview.type<{ args: StoryArgs<PunkDivider> }>().meta({
   title: 'Components/Divider',
   tags: ['layout'],
   component: 'punk-divider',
-  args: { ...args, 'default-slot': 'Inputs' },
-  argTypes,
-  render: (storyArgs) => template(storyArgs),
+  args: { 'default-slot': 'Inputs' },
   parameters: {
     githubLink: { auto: true },
     docs: {

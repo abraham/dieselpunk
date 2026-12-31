@@ -1,5 +1,4 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkWindow } from '@dieselpunk/core';
 import '@dieselpunk/core/button/register.js';
@@ -8,14 +7,11 @@ import { icon } from '../icons/icons.ts';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkWindow>('punk-window');
-
 const meta = preview.type<{ args: StoryArgs<PunkWindow> }>().meta({
   title: 'Components/Window',
   tags: ['overlays'],
   component: 'punk-window',
   args: {
-    ...args,
     heading: 'Assembler 03',
     open: true,
     dismissible: true,
@@ -24,8 +20,6 @@ const meta = preview.type<{ args: StoryArgs<PunkWindow> }>().meta({
     'footer-slot':
       '<punk-button slot="footer" variant="primary">Start</punk-button><punk-button slot="footer">Stop</punk-button>',
   },
-  argTypes,
-  render: (storyArgs) => html`<div style="min-block-size: 280px">${template(storyArgs)}</div>`,
   parameters: {
     githubLink: { auto: true },
     docs: {
@@ -48,7 +42,9 @@ A titled application window, optionally modal, movable, and dismissible. Give it
   },
 });
 
-export const Playground = meta.story();
+export const Playground = meta.story({
+  decorators: [(story) => html`<div style="min-block-size: 280px">${story()}</div>`],
+});
 
 const launcher = (modal: boolean) => html`
   <punk-button

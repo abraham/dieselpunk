@@ -1,12 +1,10 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
+import { ifDefined } from 'lit/directives/if-defined.js';
 import type { PunkSplitter } from '@dieselpunk/core';
 import '@dieselpunk/core/splitter/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
-
-const { args, argTypes } = getStorybookHelpers<PunkSplitter>('punk-splitter');
 
 const pane = (text: string) => html`<div style="padding: 12px">${text}</div>`;
 
@@ -14,15 +12,14 @@ const meta = preview.type<{ args: StoryArgs<PunkSplitter> }>().meta({
   title: 'Components/Splitter',
   tags: ['layout'],
   component: 'punk-splitter',
-  args: { ...args, value: 40, label: 'Map width' },
-  argTypes,
+  args: { value: 40, label: 'Map width' },
   render: (storyArgs) =>
     html`<punk-splitter
       value=${storyArgs.value}
-      min=${storyArgs.min}
-      max=${storyArgs.max}
-      step=${storyArgs.step}
-      orientation=${storyArgs.orientation}
+      min=${ifDefined(storyArgs.min)}
+      max=${ifDefined(storyArgs.max)}
+      step=${ifDefined(storyArgs.step)}
+      orientation=${ifDefined(storyArgs.orientation)}
       label=${storyArgs.label}
       style="block-size: 240px"
     >

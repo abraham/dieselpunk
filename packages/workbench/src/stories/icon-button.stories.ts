@@ -1,5 +1,4 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkIconButton } from '@dieselpunk/core';
 import '@dieselpunk/core/icon-button/register.js';
@@ -8,8 +7,6 @@ import type { IconName } from '../icons/icons.ts';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkIconButton>('punk-icon-button');
-
 const variants = ['default', 'primary', 'danger', 'confirm'] as const;
 const sizes = ['sm', 'md', 'lg'] as const;
 
@@ -17,9 +14,7 @@ const meta = preview.type<{ args: StoryArgs<PunkIconButton> }>().meta({
   title: 'Components/Icon Button',
   tags: ['actions'],
   component: 'punk-icon-button',
-  args: { ...args, label: 'Settings', 'default-slot': iconSvg.gear },
-  argTypes,
-  render: (storyArgs) => template(storyArgs),
+  args: { label: 'Settings', 'default-slot': iconSvg.gear },
   parameters: {
     githubLink: { auto: true },
     docs: {

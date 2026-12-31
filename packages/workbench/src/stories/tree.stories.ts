@@ -1,13 +1,10 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkTree } from '@dieselpunk/core';
 import '@dieselpunk/core/tree/register.js';
 import { axeConfig } from '../lib/a11y.ts';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
-
-const { args, argTypes } = getStorybookHelpers<PunkTree>('punk-tree');
 
 const nodes = html`
   <punk-tree-item label="Smelting" value="smelting" expanded>
@@ -29,8 +26,7 @@ const meta = preview.type<{ args: StoryArgs<PunkTree> }>().meta({
   tags: ['navigation'],
   component: 'punk-tree',
   subcomponents: { 'punk-tree-item': 'punk-tree-item' },
-  args: { ...args, selection: 'single' },
-  argTypes,
+  args: { selection: 'single' },
   render: (storyArgs) =>
     html`<punk-tree
       aria-label="Recipes"

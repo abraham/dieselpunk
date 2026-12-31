@@ -28,7 +28,15 @@ const socialMeta = `
 `;
 
 export default defineMain({
-  framework: resolvePackage('@storybook/web-components-vite'),
+  framework: {
+    name: resolvePackage('@storybook/web-components-vite'),
+    options: {
+      // Controls and API tables come from the manifest core publishes, not from its source.
+      customElementsManifest: fileURLToPath(
+        import.meta.resolve('@dieselpunk/core/custom-elements.json'),
+      ),
+    },
+  },
   addons: [
     {
       name: resolvePackage('@storybook/addon-docs'),

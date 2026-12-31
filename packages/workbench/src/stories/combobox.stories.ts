@@ -1,5 +1,4 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkCombobox } from '@dieselpunk/core';
 import '@dieselpunk/core/badge/register.js';
@@ -7,8 +6,6 @@ import '@dieselpunk/core/combobox/register.js';
 import { icon } from '../icons/icons.ts';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
-
-const { args, argTypes, template } = getStorybookHelpers<PunkCombobox>('punk-combobox');
 
 const options = [
   ['iron-plate', 'Iron plate'],
@@ -24,15 +21,12 @@ const meta = preview.type<{ args: StoryArgs<PunkCombobox> }>().meta({
   title: 'Components/Combobox',
   tags: ['forms'],
   component: 'punk-combobox',
-  args: { ...args, label: 'Item' },
-  argTypes,
-  render: (storyArgs) =>
-    html`<div style="min-block-size: 300px">
-      ${template(
-        storyArgs,
-        html`${options.map(([value, label]) => html`<option value=${value}>${label}</option>`)}`,
-      )}
-    </div>`,
+  args: {
+    label: 'Item',
+    'default-slot': options
+      .map(([value, label]) => `<option value="${value}">${label}</option>`)
+      .join(''),
+  },
   parameters: {
     githubLink: { auto: true },
     docs: {
@@ -51,7 +45,9 @@ A text field with a list of suggestions: the APG combobox, with a native \`<inpu
   },
 });
 
-export const Playground = meta.story();
+export const Playground = meta.story({
+  decorators: [(story) => html`<div style="min-block-size: 300px">${story()}</div>`],
+});
 
 const fields = () => html`
   <div class="wb-stack">

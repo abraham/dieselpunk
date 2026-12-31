@@ -1,5 +1,4 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkTooltip } from '@dieselpunk/core';
 import '@dieselpunk/core/button/register.js';
@@ -7,20 +6,18 @@ import '@dieselpunk/core/tooltip/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkTooltip>('punk-tooltip');
+// The tooltip attaches to its previous sibling, so every story renders an anchor first.
+const withAnchor = (story: () => unknown) => html`
+  <div class="wb-row" style="padding: 48px">
+    <punk-button>Hover or focus me</punk-button>${story()}
+  </div>
+`;
 
 const meta = preview.type<{ args: StoryArgs<PunkTooltip> }>().meta({
   title: 'Components/Tooltip',
   tags: ['overlays'],
   component: 'punk-tooltip',
-  args: { ...args, 'default-slot': 'Starts the assembler' },
-  argTypes,
-  // The tooltip attaches to its previous sibling, so every story renders an anchor first.
-  render: (storyArgs) => html`
-    <div class="wb-row" style="padding: 48px">
-      <punk-button>Hover or focus me</punk-button>${template(storyArgs)}
-    </div>
-  `,
+  args: { 'default-slot': 'Starts the assembler' },
   parameters: {
     githubLink: { auto: true },
     docs: {
@@ -48,9 +45,10 @@ A themed matrix cannot hold open tooltips side by side, because only one can be 
   },
 });
 
-export const Playground = meta.story();
+export const Playground = meta.story({ decorators: [withAnchor] });
 
 export const Open = meta.story({
+  decorators: [withAnchor],
   play: ({ canvasElement }) => {
     canvasElement.querySelector('punk-tooltip')?.show();
   },

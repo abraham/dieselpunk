@@ -1,24 +1,19 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkTextarea } from '@dieselpunk/core';
 import '@dieselpunk/core/textarea/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkTextarea>('punk-textarea');
-
 const meta = preview.type<{ args: StoryArgs<PunkTextarea> }>().meta({
   title: 'Components/Textarea',
   tags: ['forms'],
   component: 'punk-textarea',
-  args: { ...args, label: 'Shift notes' },
+  args: { label: 'Shift notes' },
   argTypes: {
-    ...argTypes,
-    minlength: { ...argTypes['minlength'], control: 'text' },
-    maxlength: { ...argTypes['maxlength'], control: 'text' },
+    minlength: { control: 'text' },
+    maxlength: { control: 'text' },
   },
-  render: (storyArgs) => template(storyArgs),
   parameters: {
     githubLink: { auto: true },
     docs: {

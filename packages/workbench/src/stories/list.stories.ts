@@ -1,13 +1,10 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkList } from '@dieselpunk/core';
 import '@dieselpunk/core/badge/register.js';
 import '@dieselpunk/core/list/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
-
-const { args, argTypes, template } = getStorybookHelpers<PunkList>('punk-list');
 
 const rows = `
   <punk-list-item value="smelter">Iron smelter<span slot="description">Running, 92%</span><span slot="end">12/min</span></punk-list-item>
@@ -21,9 +18,7 @@ const meta = preview.type<{ args: StoryArgs<PunkList> }>().meta({
   tags: ['navigation'],
   component: 'punk-list',
   subcomponents: { 'punk-list-item': 'punk-list-item' },
-  args: { ...args, 'aria-label': 'Machines', selection: 'single', 'default-slot': rows },
-  argTypes,
-  render: (storyArgs) => html`<div style="max-inline-size: 420px">${template(storyArgs)}</div>`,
+  args: { ariaLabel: 'Machines', selection: 'single', 'default-slot': rows },
   parameters: {
     githubLink: { auto: true },
     docs: {
@@ -42,7 +37,9 @@ A one-column list of \`punk-list-item\` rows: files, queues, search results, set
   },
 });
 
-export const Playground = meta.story();
+export const Playground = meta.story({
+  decorators: [(story) => html`<div style="max-inline-size: 420px">${story()}</div>`],
+});
 
 const lists = () => html`
   <div class="wb-stack">

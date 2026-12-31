@@ -1,5 +1,4 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkPagination } from '@dieselpunk/core';
 import '@dieselpunk/core/pagination/register.js';
@@ -7,15 +6,11 @@ import { axeConfig, repeatedLandmarks } from '../lib/a11y.ts';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkPagination>('punk-pagination');
-
 const meta = preview.type<{ args: StoryArgs<PunkPagination> }>().meta({
   title: 'Components/Pagination',
   tags: ['navigation'],
   component: 'punk-pagination',
-  args: { ...args, page: 5, pages: 12 },
-  argTypes,
-  render: (storyArgs) => template(storyArgs),
+  args: { page: 5, pages: 12 },
   parameters: {
     githubLink: { auto: true },
     docs: {

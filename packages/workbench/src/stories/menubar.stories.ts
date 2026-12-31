@@ -1,10 +1,7 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import type { PunkMenubar } from '@dieselpunk/core';
 import '@dieselpunk/core/menubar/register.js';
 import type { StoryArgs } from '../lib/types.ts';
-
-const { args, argTypes, template } = getStorybookHelpers<PunkMenubar>('punk-menubar');
 
 const menus = `
   <punk-menu-item>File</punk-menu-item>
@@ -37,9 +34,7 @@ const meta = preview.type<{ args: StoryArgs<PunkMenubar> }>().meta({
   tags: ['navigation'],
   component: 'punk-menubar',
   subcomponents: { 'punk-menu': 'punk-menu', 'punk-menu-item': 'punk-menu-item' },
-  args: { ...args, 'aria-label': 'Workbench', 'default-slot': menus },
-  argTypes,
-  render: (storyArgs) => template(storyArgs),
+  args: { 'aria-label': 'Workbench', 'default-slot': menus },
   parameters: {
     githubLink: { auto: true },
     docs: {

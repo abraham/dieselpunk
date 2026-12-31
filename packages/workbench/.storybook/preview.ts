@@ -10,22 +10,11 @@ import '../src/styles/workbench.css';
 import addonA11y from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';
 import { definePreview } from '@storybook/web-components-vite';
-import { getStorybookHelpers, setStorybookHelpersConfig } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
-import manifest from '@dieselpunk/core/custom-elements.json' with { type: 'json' };
 import { axeConfig } from '../src/lib/a11y.ts';
 import { getLocale, locales, setLocale } from '../src/lib/localization.ts';
 import { densities, themes } from '../src/lib/options.ts';
 import { reflowWidths } from '../src/lib/viewports.ts';
-
-// `@wc-toolkit/storybook-helpers` reads this global. Storybook 11 deprecates its setter, and the
-// smoke test fails on the warning.
-Object.assign(globalThis, { __STORYBOOK_CUSTOM_ELEMENTS_MANIFEST__: manifest });
-setStorybookHelpersConfig({ hideArgRef: true });
-
-// CSF Next's web-components preview leaves this out, and `subcomponents` tables need it. The
-// docs parameter's type does not declare it.
-const docs = { extractArgTypes: (tag: string) => getStorybookHelpers(tag).argTypes } as object;
 
 export default definePreview({
   addons: [addonDocs(), addonA11y()],
@@ -102,7 +91,6 @@ export default definePreview({
         },
       },
     },
-    docs,
     // Component metas set `auto`, which maps the title `Components/Icon Button` to `components/icon-button`.
     githubLink: { baseURL: 'https://github.com/abraham/dieselpunk/tree/main/packages/core/src' },
     // specs/accessibility.md §13. The addon's default rules stop at WCAG 2.1.

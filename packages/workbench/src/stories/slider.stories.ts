@@ -1,20 +1,15 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkSlider } from '@dieselpunk/core';
 import '@dieselpunk/core/slider/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkSlider>('punk-slider');
-
 const meta = preview.type<{ args: StoryArgs<PunkSlider> }>().meta({
   title: 'Components/Slider',
   tags: ['forms'],
   component: 'punk-slider',
-  args: { ...args, label: 'Crafting speed', value: 40, 'show-value': true },
-  argTypes,
-  render: (storyArgs) => html`<div style="max-inline-size: 420px">${template(storyArgs)}</div>`,
+  args: { label: 'Crafting speed', value: 40, 'show-value': true },
   parameters: {
     githubLink: { auto: true },
     docs: {
@@ -37,7 +32,9 @@ A slider for a number in a range, in steps. It is \`role="slider"\` on the host,
   },
 });
 
-export const Playground = meta.story();
+export const Playground = meta.story({
+  decorators: [(story) => html`<div style="max-inline-size: 420px">${story()}</div>`],
+});
 
 const sliders = () => html`
   <div class="wb-stack" style="max-inline-size: 420px">

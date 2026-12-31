@@ -1,5 +1,4 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkCluster } from '@dieselpunk/core';
 import '@dieselpunk/core/button/register.js';
@@ -7,19 +6,14 @@ import '@dieselpunk/core/cluster/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkCluster>('punk-cluster');
-
 const meta = preview.type<{ args: StoryArgs<PunkCluster> }>().meta({
   title: 'Components/Cluster',
   tags: ['layout'],
   component: 'punk-cluster',
   args: {
-    ...args,
     'default-slot':
       '<punk-button>Start</punk-button><punk-button>Pause</punk-button><punk-button variant="danger">Stop</punk-button>',
   },
-  argTypes,
-  render: (storyArgs) => template(storyArgs),
   parameters: {
     githubLink: { auto: true },
     docs: {

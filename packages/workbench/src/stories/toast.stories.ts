@@ -1,5 +1,4 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkToast, PunkToastStack } from '@dieselpunk/core';
 import '@dieselpunk/core/button/register.js';
@@ -7,23 +6,18 @@ import '@dieselpunk/core/toast/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
 
-const { args, argTypes, template } = getStorybookHelpers<PunkToast>('punk-toast');
-
 const meta = preview.type<{ args: StoryArgs<PunkToast> }>().meta({
   title: 'Components/Toast',
   tags: ['overlays'],
   component: 'punk-toast',
   subcomponents: { 'punk-toast-stack': 'punk-toast-stack' },
   args: {
-    ...args,
     variant: 'success',
     heading: 'Saved',
     // A toast in a story must not close by itself, or the page would lose it.
     duration: 0,
     'default-slot': 'The recipe was added to the assembler.',
   },
-  argTypes,
-  render: (storyArgs) => html`<div style="max-inline-size: 420px">${template(storyArgs)}</div>`,
   parameters: {
     githubLink: { auto: true },
     docs: {
@@ -46,7 +40,9 @@ A short message that does not interrupt, and the stack that shows and announces 
   },
 });
 
-export const Playground = meta.story();
+export const Playground = meta.story({
+  decorators: [(story) => html`<div style="max-inline-size: 420px">${story()}</div>`],
+});
 
 const stackFor = (event: Event) =>
   (event.currentTarget as HTMLElement).parentElement?.querySelector(

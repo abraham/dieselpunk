@@ -1,12 +1,9 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkDialog } from '@dieselpunk/core';
 import '@dieselpunk/core/button/register.js';
 import '@dieselpunk/core/dialog/register.js';
 import type { StoryArgs } from '../lib/types.ts';
-
-const { args, argTypes, template } = getStorybookHelpers<PunkDialog>('punk-dialog');
 
 const open = (event: Event) =>
   ((event.currentTarget as HTMLElement).nextElementSibling as PunkDialog | null)?.show();
@@ -16,18 +13,17 @@ const meta = preview.type<{ args: StoryArgs<PunkDialog> }>().meta({
   tags: ['overlays'],
   component: 'punk-dialog',
   args: {
-    ...args,
     heading: 'Discard the run?',
     'default-slot':
       '<p>The items in the machine are returned to the belt. This cannot be undone.</p>',
     'footer-slot':
       '<punk-button slot="footer" variant="danger" data-punk-close="discard">Discard</punk-button><punk-button slot="footer" data-punk-close="keep">Keep</punk-button>',
   },
-  argTypes,
   // A dialog is modal and covers the story, so it opens from a button.
-  render: (storyArgs) =>
-    html`<punk-button @click=${open}>Open the dialog</punk-button
-      >${template({ ...storyArgs, open: false })}`,
+  argTypes: { open: { control: false } },
+  decorators: [
+    (story) => html`<punk-button @click=${open}>Open the dialog</punk-button>${story()}`,
+  ],
   parameters: {
     githubLink: { auto: true },
     docs: {

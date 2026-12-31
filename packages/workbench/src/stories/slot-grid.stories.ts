@@ -1,5 +1,4 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import { ifDefined } from 'lit/directives/if-defined.js';
 import { unsafeHTML } from 'lit/directives/unsafe-html.js';
@@ -10,8 +9,6 @@ import '@dieselpunk/core/item-stack/register.js';
 import { item, itemLabels, itemMarkup, itemNames } from '../icons/items.ts';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
-
-const { args, argTypes } = getStorybookHelpers<PunkSlotGrid>('punk-slot-grid');
 
 const stackMarkup = (index: number): string => {
   const name = itemNames[index % itemNames.length] ?? 'gear';
@@ -28,12 +25,10 @@ const meta = preview.type<{ args: StoryArgs<PunkSlotGrid> }>().meta({
   tags: ['inventory'],
   component: 'punk-slot-grid',
   args: {
-    ...args,
     columns: 4,
     selection: 'multiple',
   },
-  argTypes,
-  // The grid needs a name from the application, which the generated template cannot add.
+  // The grid needs a name from the application.
   render: (storyArgs) => html`
     <punk-slot-grid
       aria-label="Cargo"

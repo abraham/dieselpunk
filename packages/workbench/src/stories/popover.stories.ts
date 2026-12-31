@@ -1,13 +1,10 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkPopover } from '@dieselpunk/core';
 import '@dieselpunk/core/button/register.js';
 import '@dieselpunk/core/popover/register.js';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
-
-const { args, argTypes, template } = getStorybookHelpers<PunkPopover>('punk-popover');
 
 const item = (text: string, disabled = false) =>
   html`<button
@@ -23,14 +20,8 @@ const meta = preview.type<{ args: StoryArgs<PunkPopover> }>().meta({
   tags: ['overlays'],
   component: 'punk-popover',
   args: {
-    ...args,
     'default-slot': '<p style="margin: 0">Crafting speed 0.75, with two speed modules.</p>',
   },
-  argTypes,
-  render: (storyArgs) =>
-    html`<div style="min-block-size: 200px">
-      <punk-button>Details</punk-button>${template(storyArgs)}
-    </div>`,
   parameters: {
     githubLink: { auto: true },
     docs: {
@@ -51,7 +42,12 @@ An interactive surface anchored to a trigger, for content or a menu. The trigger
   },
 });
 
-export const Playground = meta.story();
+export const Playground = meta.story({
+  decorators: [
+    (story) =>
+      html`<div style="min-block-size: 200px"><punk-button>Details</punk-button>${story()}</div>`,
+  ],
+});
 
 export const Menu = meta.story({
   render: () => html`

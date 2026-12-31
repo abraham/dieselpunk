@@ -1,13 +1,10 @@
 import preview from '#.storybook/preview';
-import { getStorybookHelpers } from '@wc-toolkit/storybook-helpers';
 import { html } from 'lit';
 import type { PunkButton } from '@dieselpunk/core';
 import '@dieselpunk/core/button/register.js';
 import { icon, iconSvg } from '../icons/icons.ts';
 import { group, themeDensityMatrix } from '../lib/matrix.ts';
 import type { StoryArgs } from '../lib/types.ts';
-
-const { args, argTypes, template } = getStorybookHelpers<PunkButton>('punk-button');
 
 const variants = ['default', 'primary', 'danger', 'confirm'] as const;
 const sizes = ['sm', 'md', 'lg'] as const;
@@ -16,9 +13,7 @@ const meta = preview.type<{ args: StoryArgs<PunkButton> }>().meta({
   title: 'Components/Button',
   tags: ['actions'],
   component: 'punk-button',
-  args: { ...args, 'default-slot': 'Start production' },
-  argTypes,
-  render: (storyArgs) => template(storyArgs),
+  args: { 'default-slot': 'Start production' },
   parameters: {
     githubLink: { auto: true },
     docs: {
